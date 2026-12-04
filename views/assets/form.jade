@@ -1,0 +1,57 @@
+extends ../layout
+block content
+  .d-flex.justify-content-between.align-items-center.mb-3
+    h1.mb-0
+      i(class="fa-solid fa-" + (mode == 'create' ? 'plus' : 'pen-to-square') + " me-2")
+      = title
+    a.btn.btn-secondary(href="/assets")
+      i(class="fa-solid fa-arrow-left me-1")
+      | Back
+  if error
+    .alert.alert-danger(role="alert")= error
+  form(method="post", action=formAction)
+    .row
+      .col-md-6.mb-3
+        label.form-label(for="serialNumber") Serial Number
+        input.form-control(id="serialNumber", type="text", name="serialNumber", value=(asset ? asset.serialNumber : ''), required=true)
+      .col-md-6.mb-3
+        label.form-label(for="name") Asset Name
+        input.form-control(id="name", type="text", name="name", value=(asset ? asset.name : ''), required=true)
+    .row
+      .col-md-6.mb-3
+        label.form-label(for="categoryId") Asset Category
+        select.form-select(id="categoryId", name="categoryId", required=true)
+          option(value="") Select category
+          each c in categories
+            option(value=c.id, selected=(asset && asset.categoryId == c.id))= c.name
+      .col-md-6.mb-3
+        label.form-label(for="branchId") Branch
+        select.form-select(id="branchId", name="branchId")
+          option(value="") Unassigned
+          each b in branches
+            option(value=b.id, selected=(asset && asset.branchId == b.id))= b.name
+    .row
+      .col-md-6.mb-3
+        label.form-label(for="make") Make
+        input.form-control(id="make", type="text", name="make", value=(asset ? asset.make : ''))
+      .col-md-6.mb-3
+        label.form-label(for="model") Model
+        input.form-control(id="model", type="text", name="model", value=(asset ? asset.model : ''))
+    .row
+      .col-md-4.mb-3
+        label.form-label(for="purchaseDate") Purchase Date
+        input.form-control(id="purchaseDate", type="date", name="purchaseDate", value=(asset && asset.purchaseDate ? asset.purchaseDate : ''))
+      .col-md-4.mb-3
+        label.form-label(for="purchasePrice") Purchase Price
+        input.form-control(id="purchasePrice", type="number", step="0.01", min="0", name="purchasePrice", value=(asset ? asset.purchasePrice : '0'))
+      .col-md-4.mb-3
+        label.form-label(for="warrantyExpiry") Warranty Expiry
+        input.form-control(id="warrantyExpiry", type="date", name="warrantyExpiry", value=(asset && asset.warrantyExpiry ? asset.warrantyExpiry : ''))
+    .mb-3
+      label.form-label(for="remarks") Remarks
+      textarea.form-control(id="remarks", name="remarks", rows="3")= asset ? (asset.remarks || '') : ''
+    .mb-3
+      button.btn.btn-primary(type="submit")
+        i(class="fa-solid fa-floppy-disk me-1")
+        = mode == 'create' ? 'Create Asset' : 'Save Changes'
+      a.btn.btn-light.ms-2(href="/assets") Cancel

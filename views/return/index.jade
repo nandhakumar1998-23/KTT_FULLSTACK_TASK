@@ -1,0 +1,55 @@
+extends ../layout
+block content
+  h1.mb-3
+    i(class="fa-solid fa-arrow-right-to-bracket me-2")
+    | Return Asset
+  .card.mb-4
+    .card-body
+      if error
+        .alert.alert-danger(role="alert")= error
+      form(method="post", action="/return")
+        .row
+          .col-md-6.mb-3
+            label.form-label(for="assetId") Asset (issued)
+            select.form-select(id="assetId", name="assetId", required=true)
+              option(value="") Select asset
+              each a in issued
+                option(value=a.id, selected=(form.assetId == a.id))
+                  = a.name + ' - ' + a.serialNumber + (a.currentEmployee ? ' (issued to ' + a.currentEmployee.name + ')' : '')
+          .col-md-3.mb-3
+            label.form-label(for="returnDate") Return Date
+            input.form-control(id="returnDate", type="date", name="returnDate", value=(form.returnDate || ''))
+          .col-md-3.mb-3
+            label.form-label(for="reason") Reason for Return
+            select.form-select(id="reason", name="reason", required=true)
+              option(value="") Select reason
+              each r in reasons
+                option(value=r, selected=(form.reason == r))= r
+        .mb-3
+          label.form-label(for="remarks") Remarks
+          textarea.form-control(id="remarks", name="remarks", rows="2")= form.remarks || ''
+        button.btn.btn-primary(type="submit")
+          i(class="fa-solid fa-arrow-right-to-bracket me-1")
+          | Return Asset
+  h2.h5.mb-2 Currently Issued Assets
+  table.table.table-striped.table-hover.data-table
+    thead
+      tr
+        th ID
+        th Name
+        th Serial Number
+        th Category
+        th Issued To
+        th Branch
+    tbody
+      each a in issued
+        tr
+          td= a.id
+          td= a.name
+          td= a.serialNumber
+          td= a.category ? a.category.name : ''
+          td= a.currentEmployee ? a.currentEmployee.name : ''
+          td= a.branch ? a.branch.name : ''
+      if !issued.length
+        tr
+          td(colspan="6").text-center.text-muted No assets currently issued

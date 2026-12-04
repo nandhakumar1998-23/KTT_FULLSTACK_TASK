@@ -1,0 +1,73 @@
+extends ../layout
+block content
+  .d-flex.justify-content-between.align-items-center.mb-3
+    h1.mb-0
+      i(class="fa-solid fa-user me-2")
+      = employee.name
+    span
+      a.btn.btn-secondary(href="/employees")
+        i(class="fa-solid fa-arrow-left me-1")
+        | Back
+      a.btn.btn-primary.ms-2(href="/employees/" + employee.id + "/edit")
+        i(class="fa-solid fa-pen-to-square me-1")
+        | Edit
+  .card.mb-3
+    .card-body
+      .row
+        .col-md-4
+          p
+            strong Code:
+            = employee.employeeCode
+          p
+            strong Email:
+            = employee.email || ''
+          p
+            strong Phone:
+            = employee.phone || ''
+        .col-md-4
+          p
+            strong Department:
+            = employee.department || ''
+          p
+            strong Designation:
+            = employee.designation || ''
+          p
+            strong Branch:
+            = employee.branch ? employee.branch.name : ''
+        .col-md-4
+          p
+            strong Join Date:
+            = employee.joinDate || ''
+          p
+            strong Exit Date:
+            = employee.exitDate || ''
+          p
+            strong Status:
+            if employee.isActive
+              span.badge.bg-success Active
+            else
+              span.badge.bg-secondary Inactive
+  h2.h5.mb-2
+    i(class="fa-solid fa-box-open me-1")
+    | Assets Issued
+  table.table.table-striped.table-hover
+    thead
+      tr
+        th ID
+        th Name
+        th Serial Number
+        th Category
+        th Since
+    tbody
+      if employee.issuedAssets && employee.issuedAssets.length
+        each a in employee.issuedAssets
+          tr
+            td= a.id
+            td
+              a(href="/assets/" + a.id)= a.name
+            td= a.serialNumber
+            td= a.category ? a.category.name : ''
+            td= a.updatedAt || ''
+      else
+        tr
+          td(colspan="5").text-center.text-muted No assets currently issued

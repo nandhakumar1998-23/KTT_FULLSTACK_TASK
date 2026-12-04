@@ -1,0 +1,63 @@
+extends ../layout
+block content
+  .d-flex.justify-content-between.align-items-center.mb-3
+    h1.mb-0
+      i(class="fa-solid fa-warehouse me-2")
+      | Stock View
+    span.badge.bg-success.fs-6= grandCount + ' in stock'
+  p.text-muted Assets ready to be issued to any employee. Scrapped and issued assets are excluded.
+  h2.h5.mb-2
+    i(class="fa-solid fa-layer-group me-1")
+    | Totals by Branch
+  table.table.table-bordered.table-striped
+    thead
+      tr
+        th Branch
+        th Assets in Stock
+        th Total Value
+    tbody
+      each b in byBranch
+        tr
+          td= b.branchName
+          td= b.count
+          td= b.totalValue
+      if !byBranch.length
+        tr
+          td(colspan="3").text-center.text-muted No assets in stock
+    tfoot
+      tr.fw-bold
+        td Total
+        td= grandCount
+        td= grandTotal
+  h2.h5.mt-4.mb-2
+    i(class="fa-solid fa-list me-1")
+    | Stock Details
+  table.table.table-striped.table-hover.data-table
+    thead
+      tr
+        th ID
+        th Name
+        th Serial Number
+        th Category
+        th Make
+        th Model
+        th Branch
+        th Value
+    tbody
+      each a in items
+        tr
+          td= a.id
+          td= a.name
+          td= a.serialNumber
+          td= a.category ? a.category.name : ''
+          td= a.make || ''
+          td= a.model || ''
+          td= a.branch ? a.branch.name : 'Unassigned'
+          td= a.purchasePrice
+      if !items.length
+        tr
+          td(colspan="8").text-center.text-muted No assets in stock
+    tfoot
+      tr.fw-bold
+        td(colspan="7") Total
+        td= grandTotal

@@ -1,0 +1,59 @@
+extends ../layout
+block content
+  h1.mb-3
+    i(class="fa-solid fa-arrow-right-from-bracket me-2")
+    | Issue Asset
+  .card.mb-4
+    .card-body
+      if error
+        .alert.alert-danger(role="alert")= error
+      form(method="post", action="/issue")
+        .row
+          .col-md-5.mb-3
+            label.form-label(for="assetId") Asset (in stock)
+            select.form-select(id="assetId", name="assetId", required=true)
+              option(value="") Select asset
+              each a in available
+                option(value=a.id, selected=(form.assetId == a.id))
+                  = a.name + ' - ' + a.serialNumber + (a.category ? ' (' + a.category.name + ')' : '')
+          .col-md-4.mb-3
+            label.form-label(for="employeeId") Employee
+            select.form-select(id="employeeId", name="employeeId", required=true)
+              option(value="") Select employee
+              each e in employees
+                option(value=e.id, selected=(form.employeeId == e.id))= e.name + ' (' + e.employeeCode + ')'
+          .col-md-3.mb-3
+            label.form-label(for="issueDate") Issue Date
+            input.form-control(id="issueDate", type="date", name="issueDate", value=(form.issueDate || ''))
+        .mb-3
+          label.form-label(for="remarks") Remarks
+          textarea.form-control(id="remarks", name="remarks", rows="2")= form.remarks || ''
+        button.btn.btn-primary(type="submit")
+          i(class="fa-solid fa-arrow-right-from-bracket me-1")
+          | Issue Asset
+  h2.h5.mb-2 Available Assets
+  table.table.table-striped.table-hover.data-table
+    thead
+      tr
+        th ID
+        th Name
+        th Serial Number
+        th Category
+        th Make
+        th Model
+        th Branch
+        th Value
+    tbody
+      each a in available
+        tr
+          td= a.id
+          td= a.name
+          td= a.serialNumber
+          td= a.category ? a.category.name : ''
+          td= a.make || ''
+          td= a.model || ''
+          td= a.branch ? a.branch.name : ''
+          td= a.purchasePrice
+      if !available.length
+        tr
+          td(colspan="8").text-center.text-muted No assets in stock

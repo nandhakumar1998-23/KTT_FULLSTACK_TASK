@@ -1,0 +1,29 @@
+extends ../layout
+block content
+  .d-flex.justify-content-between.align-items-center.mb-3
+    h1.mb-0
+      i(class="fa-solid fa-building me-2")
+      | Branch Master
+    a.btn.btn-success(href="/branches/new")
+      i(class="fa-solid fa-plus me-1")
+      | Add Branch
+  table.table.table-striped.table-hover.data-table
+    thead
+      tr
+        th Name
+        th Location
+        th Status
+        th Actions
+    tbody
+      each b in branches
+        tr
+          td= b.name
+          td= b.location || ''
+          td
+            if b.isActive
+              span.badge.bg-success Active
+            else
+              span.badge.bg-secondary Inactive
+          td.actions
+            a.btn.btn-sm.btn-outline-secondary(href="/branches/" + b.id + "/edit", title="Edit")
+              i(class="fa-solid fa-pen-to-square")

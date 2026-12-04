@@ -1,0 +1,57 @@
+extends ../layout
+block content
+  h1.mb-3
+    i(class="fa-solid fa-trash-can me-2")
+    | Scrap Asset
+  p.text-muted Scrapped assets are removed from every page and only shown in reports.
+  .card.mb-4
+    .card-body
+      if error
+        .alert.alert-danger(role="alert")= error
+      form(method="post", action="/scrap")
+        .row
+          .col-md-6.mb-3
+            label.form-label(for="assetId") Asset
+            select.form-select(id="assetId", name="assetId", required=true)
+              option(value="") Select asset
+              each a in assets
+                option(value=a.id, selected=(form.assetId == a.id))
+                  = a.name + ' - ' + a.serialNumber
+          .col-md-3.mb-3
+            label.form-label(for="scrapDate") Scrap Date
+            input.form-control(id="scrapDate", type="date", name="scrapDate", value=(form.scrapDate || ''))
+          .col-md-3.mb-3
+            label.form-label(for="reason") Reason
+            input.form-control(id="reason", type="text", name="reason", value=(form.reason || ''), placeholder="obsolete, broken, ...")
+        .mb-3
+          label.form-label(for="remarks") Remarks
+          textarea.form-control(id="remarks", name="remarks", rows="2")= form.remarks || ''
+        button.btn.btn-danger(type="submit")
+          i(class="fa-solid fa-trash-can me-1")
+          | Mark as Scrapped
+  h2.h5.mb-2 Assets
+  table.table.table-striped.table-hover.data-table
+    thead
+      tr
+        th ID
+        th Name
+        th Serial Number
+        th Category
+        th Status
+        th Issued To
+    tbody
+      each a in assets
+        tr
+          td= a.id
+          td= a.name
+          td= a.serialNumber
+          td= a.category ? a.category.name : ''
+          td
+            if a.status == 'ISSUED'
+              span.badge.bg-primary Issued
+            else
+              span.badge.bg-success In Stock
+          td= a.currentEmployee ? a.currentEmployee.name : ''
+      if !assets.length
+        tr
+          td(colspan="6").text-center.text-muted No assets available

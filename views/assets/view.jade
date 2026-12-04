@@ -1,0 +1,108 @@
+extends ../layout
+block content
+  .d-flex.justify-content-between.align-items-center.mb-3
+    h1.mb-0
+      i(class="fa-solid fa-box-open me-2")
+      = asset.name
+    span
+      a.btn.btn-secondary(href="/assets")
+        i(class="fa-solid fa-arrow-left me-1")
+        | Back
+      if asset.status != 'SCRAPPED'
+        a.btn.btn-primary.ms-2(href="/assets/" + asset.id + "/edit")
+          i(class="fa-solid fa-pen-to-square me-1")
+          | Edit
+  .card.mb-3
+    .card-body
+      .row
+        .col-md-4
+          p
+            strong Unique ID:
+            = asset.id
+          p
+            strong Serial Number:
+            = asset.serialNumber
+          p
+            strong Category:
+            = asset.category ? asset.category.name : ''
+          p
+            strong Status:
+            if asset.status == 'SCRAPPED'
+              span.badge.bg-dark Scrapped
+            else if asset.status == 'ISSUED'
+              span.badge.bg-primary Issued
+            else
+              span.badge.bg-success In Stock
+        .col-md-4
+          p
+            strong Make:
+            = asset.make || ''
+          p
+            strong Model:
+            = asset.model || ''
+          p
+            strong Branch:
+            = asset.branch ? asset.branch.name : ''
+          p
+            strong Issued To:
+            = asset.currentEmployee ? asset.currentEmployee.name : ''
+        .col-md-4
+          p
+            strong Purchase Date:
+            = asset.purchaseDate || ''
+          p
+            strong Purchase Price:
+            = asset.purchasePrice
+          p
+            strong Warranty Expiry:
+            = asset.warrantyExpiry || ''
+          p
+            strong Remarks:
+            = asset.remarks || ''
+      if asset.status == 'SCRAPPED'
+        hr
+        p
+          strong Scrapped At:
+          = asset.scrappedAt || ''
+        p
+          strong Scrap Reason:
+          = asset.scrapReason || ''
+  if asset.status != 'SCRAPPED'
+    .mb-3
+      a.btn.btn-outline-primary(href="/issue")
+        i(class="fa-solid fa-arrow-right-from-bracket me-1")
+        | Issue
+      a.btn.btn-outline-secondary.ms-2(href="/return")
+        i(class="fa-solid fa-arrow-right-to-bracket me-1")
+        | Return
+      a.btn.btn-outline-danger.ms-2(href="/scrap")
+        i(class="fa-solid fa-trash-can me-1")
+        | Scrap
+  h2.h5.mb-2
+    i(class="fa-solid fa-clock-rotate-left me-1")
+    | Asset History
+  table.table.table-striped.table-hover
+    thead
+      tr
+        th Date
+        th Type
+        th Employee
+        th Reason
+        th Remarks
+    tbody
+      if asset.transactions && asset.transactions.length
+        each t in asset.transactions
+          tr
+            td= t.eventDate
+            td
+              span.badge.bg-info= t.type
+            td= t.employee ? t.employee.name : ''
+            td= t.reason || ''
+            td= t.remarks || ''
+      else
+        tr
+          td(colspan="5").text-center.text-muted No history recorded
+  p.mt-2
+    a(href="/history?assetId=" + asset.id)
+      i(class="fa-solid fa-arrow-up-right-from-square me-1")
+      | View full history report

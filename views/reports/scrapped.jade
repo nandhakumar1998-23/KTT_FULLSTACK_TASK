@@ -1,0 +1,41 @@
+extends ../layout
+block content
+  .d-flex.justify-content-between.align-items-center.mb-3
+    h1.mb-0
+      i(class="fa-solid fa-dumpster me-2")
+      | Scrapped Assets Report
+    span.badge.bg-dark.fs-6= assets.length + ' scrapped'
+  p.text-muted Scrapped assets are hidden from all other pages and listed here for reporting.
+  table.table.table-striped.table-hover.data-table
+    thead
+      tr
+        th ID
+        th Name
+        th Serial Number
+        th Category
+        th Make
+        th Model
+        th Branch
+        th Purchase Price
+        th Scrapped At
+        th Scrap Reason
+        th History
+    tbody
+      each a in assets
+        tr
+          td= a.id
+          td= a.name
+          td= a.serialNumber
+          td= a.category ? a.category.name : ''
+          td= a.make || ''
+          td= a.model || ''
+          td= a.branch ? a.branch.name : ''
+          td= a.purchasePrice
+          td= a.scrappedAt || ''
+          td= a.scrapReason || ''
+          td
+            a.btn.btn-sm.btn-outline-info(href="/history?assetId=" + a.id, title="History")
+              i(class="fa-solid fa-clock-rotate-left")
+      if !assets.length
+        tr
+          td(colspan="11").text-center.text-muted No scrapped assets
