@@ -1,0 +1,60 @@
+extends ../layout
+block content
+  .d-flex.justify-content-between.align-items-center.mb-3
+    h1.mb-0
+      i(class="fa-solid fa-users me-2")
+      | Employee Master
+    a.btn.btn-success(href="/employees/new")
+      i(class="fa-solid fa-user-plus me-1")
+      | Add Employee
+  form.row.g-2.mb-3(method="get", action="/employees")
+    .col-md-5
+      input.form-control(type="text", name="q", value=filters.q, placeholder="Search name, code, email, phone, department")
+    .col-md-3
+      select.form-select(name="status")
+        option(value="all", selected=(filters.status == 'all')) All
+        option(value="active", selected=(filters.status == 'active')) Active
+        option(value="inactive", selected=(filters.status == 'inactive')) Inactive
+    .col-md-2
+      button.btn.btn-primary(type="submit")
+        i(class="fa-solid fa-magnifying-glass me-1")
+        | Search
+    .col-md-2
+      a.btn.btn-secondary(href="/employees")
+        i(class="fa-solid fa-rotate-left me-1")
+        | Reset
+  table.table.table-striped.table-hover.data-table
+    thead
+      tr
+        th Code
+        th Name
+        th Email
+        th Phone
+        th Department
+        th Designation
+        th Branch
+        th Status
+        th Actions
+    tbody
+      each e in employees
+        tr
+          td= e.employeeCode
+          td= e.name
+          td= e.email || ''
+          td= e.phone || ''
+          td= e.department || ''
+          td= e.designation || ''
+          td= e.branch ? e.branch.name : ''
+          td
+            if e.isActive
+              span.badge.bg-success Active
+            else
+              span.badge.bg-secondary Inactive
+          td.actions
+            a.btn.btn-sm.btn-outline-primary(href="/employees/" + e.id, title="View")
+              i(class="fa-solid fa-eye")
+            a.btn.btn-sm.btn-outline-secondary(href="/employees/" + e.id + "/edit", title="Edit")
+              i(class="fa-solid fa-pen-to-square")
+            form(method="post", action="/employees/" + e.id + "/toggle-active", class="d-inline")
+              button.btn.btn-sm.btn-outline-warning(type="submit", title="Toggle active")
+                i(class="fa-solid fa-power-off")

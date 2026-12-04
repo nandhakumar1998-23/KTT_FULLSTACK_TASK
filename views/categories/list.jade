@@ -1,0 +1,29 @@
+extends ../layout
+block content
+  .d-flex.justify-content-between.align-items-center.mb-3
+    h1.mb-0
+      i(class="fa-solid fa-tags me-2")
+      | Asset Category Master
+    a.btn.btn-success(href="/categories/new")
+      i(class="fa-solid fa-plus me-1")
+      | Add Category
+  table.table.table-striped.table-hover.data-table
+    thead
+      tr
+        th Name
+        th Description
+        th Status
+        th Actions
+    tbody
+      each c in categories
+        tr
+          td= c.name
+          td= c.description || ''
+          td
+            if c.isActive
+              span.badge.bg-success Active
+            else
+              span.badge.bg-secondary Inactive
+          td.actions
+            a.btn.btn-sm.btn-outline-secondary(href="/categories/" + c.id + "/edit", title="Edit")
+              i(class="fa-solid fa-pen-to-square")

@@ -1,0 +1,67 @@
+extends ../layout
+block content
+  .d-flex.justify-content-between.align-items-center.mb-3
+    h1.mb-0
+      i(class="fa-solid fa-box-open me-2")
+      | Asset Master
+    a.btn.btn-success(href="/assets/new")
+      i(class="fa-solid fa-plus me-1")
+      | Add Asset
+  form.row.g-2.mb-3(method="get", action="/assets")
+    .col-md-4
+      input.form-control(type="text", name="q", value=filters.q, placeholder="Search name, make, model, serial number")
+    .col-md-3
+      select.form-select(name="categoryId")
+        option(value="") All categories
+        each c in categories
+          option(value=c.id, selected=(filters.categoryId == c.id))= c.name
+    .col-md-2
+      select.form-select(name="status")
+        option(value="") All statuses
+        option(value="IN_STOCK", selected=(filters.status == 'IN_STOCK')) In Stock
+        option(value="ISSUED", selected=(filters.status == 'ISSUED')) Issued
+    .col-md-1
+      button.btn.btn-primary(type="submit", title="Search")
+        i(class="fa-solid fa-magnifying-glass")
+    .col-md-2
+      a.btn.btn-secondary(href="/assets")
+        i(class="fa-solid fa-rotate-left me-1")
+        | Reset
+  table.table.table-striped.table-hover.data-table
+    thead
+      tr
+        th ID
+        th Name
+        th Serial Number
+        th Category
+        th Make
+        th Model
+        th Branch
+        th Status
+        th Issued To
+        th Value
+        th Actions
+    tbody
+      each a in assets
+        tr
+          td= a.id
+          td= a.name
+          td= a.serialNumber
+          td= a.category ? a.category.name : ''
+          td= a.make || ''
+          td= a.model || ''
+          td= a.branch ? a.branch.name : ''
+          td
+            if a.status == 'ISSUED'
+              span.badge.bg-primary Issued
+            else
+              span.badge.bg-success In Stock
+          td= a.currentEmployee ? a.currentEmployee.name : ''
+          td= a.purchasePrice
+          td.actions
+            a.btn.btn-sm.btn-outline-primary(href="/assets/" + a.id, title="View")
+              i(class="fa-solid fa-eye")
+            a.btn.btn-sm.btn-outline-secondary(href="/assets/" + a.id + "/edit", title="Edit")
+              i(class="fa-solid fa-pen-to-square")
+            a.btn.btn-sm.btn-outline-info(href="/history?assetId=" + a.id, title="History")
+              i(class="fa-solid fa-clock-rotate-left")

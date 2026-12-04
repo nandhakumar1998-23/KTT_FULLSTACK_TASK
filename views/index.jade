@@ -1,0 +1,74 @@
+extends layout
+block content
+  h1.mb-4
+    i(class="fa-solid fa-gauge me-2")
+    | Dashboard
+  .row.g-3.mb-4
+    .col-md-3.col-sm-6
+      .card.stat-card.h-100
+        .card-body
+          .d-flex.justify-content-between.align-items-center
+            div
+              .text-muted.small Employees
+              .h4.mb-0= stats.employeeCount
+              .small= stats.activeEmployees + ' active'
+            i(class="fa-solid fa-users fa-2x stat-icon")
+    .col-md-3.col-sm-6
+      .card.stat-card.h-100
+        .card-body
+          .d-flex.justify-content-between.align-items-center
+            div
+              .text-muted.small In Stock
+              .h4.mb-0= stats.inStock
+              .small= 'value ' + stats.totalStockValue
+            i(class="fa-solid fa-warehouse fa-2x stat-icon")
+    .col-md-3.col-sm-6
+      .card.stat-card.h-100
+        .card-body
+          .d-flex.justify-content-between.align-items-center
+            div
+              .text-muted.small Issued
+              .h4.mb-0= stats.issued
+              .small assets with employees
+            i(class="fa-solid fa-arrow-right-from-bracket fa-2x stat-icon")
+    .col-md-3.col-sm-6
+      .card.stat-card.h-100
+        .card-body
+          .d-flex.justify-content-between.align-items-center
+            div
+              .text-muted.small Categories
+              .h4.mb-0= stats.categoryCount
+              .small= stats.branchCount + ' branches'
+            i(class="fa-solid fa-tags fa-2x stat-icon")
+  .row
+    .col-12
+      .card
+        .card-header
+          i(class="fa-solid fa-clock-rotate-left me-1")
+          | Recent Activity
+        .card-body.p-0
+          table.table.table-striped.table-hover.mb-0
+            thead
+              tr
+                th Date
+                th Asset
+                th Type
+                th Employee
+                th Reason
+            tbody
+              if recent.length
+                each t in recent
+                  tr
+                    td= t.eventDate
+                    td
+                      if t.asset
+                        a(href="/assets/" + t.asset.id)= t.asset.name
+                      else
+                        | Unknown
+                    td
+                      span.badge.bg-info= t.type
+                    td= t.employee ? t.employee.name : ''
+                    td= t.reason || ''
+              else
+                tr
+                  td(colspan="5").text-center.text-muted No activity yet

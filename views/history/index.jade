@@ -1,0 +1,80 @@
+extends ../layout
+block content
+  h1.mb-3
+    i(class="fa-solid fa-clock-rotate-left me-2")
+    | Asset History
+  p.text-muted Complete history of an asset from purchase to scrap.
+  form.row.g-2.mb-3(method="get", action="/history")
+    .col-md-5
+      input.form-control(type="text", name="q", value=filters.q, placeholder="Search name, make, model, serial number")
+    .col-md-4
+      select.form-select(name="assetId")
+        option(value="") Select an asset
+        each a in assets
+          option(value=a.id, selected=(filters.assetId == a.id))
+            = a.name + ' - ' + a.serialNumber + (a.category ? ' (' + a.category.name + ')' : '')
+    .col-md-2
+      button.btn.btn-primary(type="submit")
+        i(class="fa-solid fa-magnifying-glass me-1")
+        | View
+    .col-md-1
+      a.btn.btn-secondary(href="/history", title="Reset")
+        i(class="fa-solid fa-rotate-left")
+  if asset
+    .card.mb-3
+      .card-header
+        i(class="fa-solid fa-box-open me-1")
+        = asset.name
+      .card-body
+        .row
+          .col-md-4
+            p
+              strong Unique ID:
+              = asset.id
+            p
+              strong Serial Number:
+              = asset.serialNumber
+            p
+              strong Category:
+              = asset.category ? asset.category.name : ''
+          .col-md-4
+            p
+              strong Make:
+              = asset.make || ''
+            p
+              strong Model:
+              = asset.model || ''
+            p
+              strong Branch:
+              = asset.branch ? asset.branch.name : ''
+          .col-md-4
+            p
+              strong Purchase Price:
+              = asset.purchasePrice
+            p
+              strong Status:
+              = asset.status
+            p
+              strong Currently With:
+              = asset.currentEmployee ? asset.currentEmployee.name : ''
+    h2.h5.mb-2 Timeline
+    table.table.table-striped.table-hover
+      thead
+        tr
+          th Date
+          th Type
+          th Employee
+          th Reason
+          th Remarks
+      tbody
+        each t in transactions
+          tr
+            td= t.eventDate
+            td
+              span.badge.bg-info= t.type
+            td= t.employee ? t.employee.name : ''
+            td= t.reason || ''
+            td= t.remarks || ''
+        if !transactions.length
+          tr
+            td(colspan="5").text-center.text-muted No history recorded
